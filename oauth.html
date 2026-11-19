@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Publisher sign-in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="name" href="/">GUY <span>FIRST</span></a>
+  </header>
+  <h1>Signing in…</h1>
+  <p class="lead" id="msg">Handing the sign-in back to Publisher on this computer.</p>
+  <p class="meta">Publisher is my own tool. It runs only on my computer, so this page just passes the sign-in to it.
+     Nothing is stored here. If nothing happens, make sure Publisher is running, then try again from its Meta panel.</p>
+</div>
+<script>
+  // Meta sends the sign-in here (it needs an https address); Publisher itself runs on this computer.
+  // Only the code/state/error query parameters are passed on, and only to the local Publisher.
+  (function () {
+    var q = new URLSearchParams(location.search), out = new URLSearchParams();
+    ["code", "state", "error", "error_reason", "error_description"].forEach(function (k) {
+      if (q.has(k)) out.set(k, q.get(k));
+    });
+    if (!out.has("code") && !out.has("error")) {
+      document.getElementById("msg").textContent = "There's nothing to hand over. Start the sign-in from Publisher.";
+      return;
+    }
+    location.replace("http://127.0.0.1:8765/oauth/meta?" + out.toString());
+  })();
+</script>
+</body>
+</html>
