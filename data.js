@@ -94,7 +94,8 @@ window.SITE = {
       { id: "riverside", title: "Riverside: Magic Clips" }
     ] },
     { title: "אני בקליפים", videos: [
-      { yt: "mU5V0dRhI9U", title: "נורוז ובוי אצ'י: מזתומרת" }
+      { yt: "mU5V0dRhI9U", title: "נורוז ובוי אצ'י: מזתומרת" },
+      { yt: "NunLf7VgTTU", title: "טינג טוינג: הסיוטים של טירנגל" }
     ] },
     { title: "קריינות", videos: [
       { yt: "UqjmMiGP9Gw", title: "מיס צ'אנג: הטריילר", by: "קריינות" },
