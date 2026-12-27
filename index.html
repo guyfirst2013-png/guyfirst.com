@@ -24,10 +24,27 @@ h1{font-size:clamp(38px,5vw,64px)}
 .doors b{font:700 clamp(36px,4.2vw,104px)/.82 Karantina,Impact,sans-serif}
 .doors b[dir]{text-align:right}
 .doors i{font-style:normal;font-size:clamp(17px,1.5vw,21px);line-height:1.35;margin-top:12px}
+.doors br{display:none}
 .m{--c:#b8380c}.v{--c:#1c34b8}.i{--c:#4d6b00}.c{--c:#a3124f}
 .m img{object-position:57% 50%}.v img{object-position:41% 50%}.c img{object-position:56% 50%}.i img{object-position:82% 50%}
 @media(max-aspect-ratio:3/2){.i img{object-position:75% 50%}.m img{object-position:63% 50%}}@media(min-aspect-ratio:21/10){.i img{object-position:89% 50%}}
-@media(max-width:900px),(orientation:portrait){.doors{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(165px,1fr))}.doors b{font-size:clamp(60px,18vw,120px)}.doors i{margin-top:6px}.doors a::before{background:linear-gradient(transparent 5%,var(--c) 96%)}.m img{object-position:50% 12%}.v img{object-position:50% 30%}.c img{object-position:50% 6%}.i img{inset:0 0 auto auto;left:-72%;width:172%;height:172%;max-width:none;object-position:100% 0}}
+@media(max-width:760px),(orientation:portrait){
+/* phone: face on one side, words on the other. --x = where the face sits in the band, --f = where it is in the picture */
+.doors{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(165px,1fr))}
+.doors a{justify-content:center;background:var(--c);padding-block:12px}
+.doors b{font-size:clamp(48px,13.6vw,116px)}
+.doors i{margin-top:8px;max-width:54%}
+.doors br{display:inline}
+.doors img,.doors a:hover img,.doors a:focus-visible img{inset:var(--y) auto auto var(--x);width:auto;max-width:none;height:var(--h);transform:translateX(calc(var(--f)*-1));-webkit-mask:linear-gradient(90deg,#000 65%,transparent);mask:linear-gradient(90deg,#000 65%,transparent)}
+.doors a::before{background:linear-gradient(90deg,transparent var(--g),var(--c) var(--k))}
+.m{--x:27.5%;--f:47%;--h:142%;--y:-1%;--g:36%;--k:74%}
+.v{--x:24%;--f:37%;--h:230%;--y:-2%;--g:30%;--k:60%}
+.c{--x:22%;--f:62%;--h:175%;--y:-5%;--g:26%;--k:52%}
+.i{--x:80%;--f:67%;--h:240%;--y:0%}
+.doors .i img{-webkit-mask:none;mask:none}
+.doors .i::before{background:linear-gradient(270deg,transparent 28%,var(--c) 60%)}
+.doors .i i{max-width:60%}
+}
 @media(max-height:560px) and (orientation:landscape){.doors{min-height:300px}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -36,8 +53,8 @@ h1{font-size:clamp(38px,5vw,64px)}
 <header class="home"><h1>גיא פירסט</h1><span lang="en" dir="ltr">Guy First</span></header>
 <main class="doors" style="max-width:none;width:100%;padding:0;margin:0">
 <a class="m" href="/music"><img src="/family-d.jpg" alt=""><b lang="en" dir="ltr">Music</b><i>גיא פירסט ומשפחת פמילי</i></a>
-<a class="v" href="/video"><img src="/img/door-editor.jpg" alt=""><b lang="en" dir="ltr">Video Services</b><i>עריכה, קומפוזיטינג, VFX ומושן. כן, וגם&nbsp;AI</i></a>
-<a class="c" href="/casting"><img src="/img/door-face.jpg" alt=""><b lang="en" dir="ltr">Cast in Things</b><i>פרסומות, קליפים וקריינות</i></a>
+<a class="v" href="/video"><img src="/img/door-editor.jpg" alt=""><b lang="en" dir="ltr">Video <br>Services</b><i>עריכה, קומפוזיטינג, VFX ומושן. כן, וגם&nbsp;AI</i></a>
+<a class="c" href="/casting"><img src="/img/door-face.jpg" alt=""><b lang="en" dir="ltr">Cast in <br>Things</b><i>פרסומות, קליפים וקריינות</i></a>
 <a class="i" href="/international" lang="en" dir="ltr"><img src="https://i.ytimg.com/vi/zOAsFIjPIKA/maxresdefault.jpg" alt=""><b>International</b><i>State of the Fart. Yes, the hand-fart guy from Britain's Got Talent and Das Supertalent</i></a>
 </main>
 <footer class="foot" dir="ltr"><span>© 2026 Guy First</span><a href="/publisher">Publisher app</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
