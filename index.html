@@ -27,7 +27,7 @@ h1{font-size:clamp(38px,5vw,64px)}
 .doors i{font-style:normal;font-size:clamp(17px,1.5vw,21px);line-height:1.35;margin-top:12px}
 .doors br{display:none}
 .m{--c:#b8380c}.v{--c:#1c34b8}.i{--c:#4d6b00}.c{--c:#a3124f}
-.m img{object-position:57% 50%}.v img{object-position:41% 50%}.c img{object-position:56% 50%}.i img{object-position:78% 50%}
+.m img{object-position:57% 50%}.v img{object-position:41% 50%}.c img{object-position:68% 0;height:76%}a.c::before{background:linear-gradient(transparent 34%,var(--c) 74%)}.i img{object-position:78% 50%}
 @media(max-aspect-ratio:3/2){.i img{object-position:71% 50%}.m img{object-position:63% 50%}}@media(min-aspect-ratio:21/10){.i img{object-position:89% 50%}}
 @media(max-width:760px),(orientation:portrait){
 /* phone: face on one side, words on the other. --x = where the face sits in the band, --f = where it is in the picture */
@@ -40,7 +40,7 @@ h1{font-size:clamp(38px,5vw,64px)}
 .doors a::before{background:linear-gradient(90deg,transparent var(--g),var(--c) var(--k))}
 .m{--x:27.5%;--f:47%;--h:142%;--y:-1%;--g:36%;--k:74%}
 .v{--x:24%;--f:37%;--h:230%;--y:-2%;--g:30%;--k:60%}
-.c{--x:20%;--f:38%;--h:175%;--y:-5%;--g:26%;--k:52%}
+.c{--x:20%;--f:38%;--h:max(118%,48vw);--y:0%;--g:26%;--k:52%}
 .i{--x:0%;--h:104%;--y:0%}
 /* Cast in Things: mirrored too */
 .doors .c img,.doors .c:hover img,.doors .c:focus-visible img{transform:translateX(-38%) scaleX(-1);-webkit-mask:linear-gradient(270deg,#000 65%,transparent);mask:linear-gradient(270deg,#000 65%,transparent)}
