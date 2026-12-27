@@ -17,7 +17,7 @@ main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align
 h1{margin:0 0 6px;width:100%;max-width:min(280px,76vw)}
 h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.75))}
 .single{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px}
-.single span{font-size:21px;font-weight:800;text-shadow:0 2px 0 #000,0 0 12px #000}
+.single span{font-size:36px;line-height:1;font-weight:800;text-shadow:0 2px 0 #000,0 0 12px #000}
 .single img{display:block;width:128px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
 h2{margin:0;font-size:27px;line-height:1.15;font-weight:900;color:#f5e38a;text-shadow:0 2px 0 #000,0 0 14px #000}
 p{margin:0 0 14px;font-size:18px;text-shadow:0 1px 6px #000}
@@ -39,7 +39,7 @@ main .ai{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:
 @media (min-width:700px) and (orientation:landscape){
 main{padding:40vh 24px 28px;background:linear-gradient(to bottom,rgba(13,11,20,0) 38%,rgba(13,11,20,.72) 72%,rgba(13,11,20,.94)),url(/family-d.jpg) top center/cover no-repeat}
 h1{max-width:min(440px,50vh)}
-.single span{font-size:26px}
+.single span{font-size:45px}
 .single img{width:160px}
 nav{grid-template-columns:repeat(3,1fr);max-width:720px}
 }
@@ -56,7 +56,7 @@ main.v::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
 <main>
 <label class="ai"><input type="checkbox" id="ai" checked><span class="box" aria-hidden="true"></span><span>אני אוהב AI</span></label>
 <h1><img src="/family-logo.webp" width="1100" height="410" alt="משפחת FAMILY"></h1>
-<div class="single"><span>הסינגל החדש</span><img src="/male-logo.webp" width="560" height="302" alt="מלא"></div>
+<div class="single"><span>הסינגל<br>החדש</span><img src="/male-logo.webp" width="560" height="302" alt="מלא"></div>
 <h2>הצטרפו אלינו</h2>
 <p>והישארו קרובים לחיק המשפחה</p>
 <nav dir="ltr">
