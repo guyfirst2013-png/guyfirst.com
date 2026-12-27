@@ -95,7 +95,8 @@ window.SITE = {
     ] },
     { title: "אני בקליפים", videos: [
       { yt: "mU5V0dRhI9U", title: "נורוז ובוי אצ'י: מזתומרת" },
-      { yt: "NunLf7VgTTU", title: "טינג טוינג: הסיוטים של טירנגל" }
+      { yt: "NunLf7VgTTU", start: 131, title: "טינג טוינג: הסיוטים של טירנגל" },
+      { yt: "lecV4ZfyucI", start: 260, title: "כוח וידאו: ג'וק" }
     ] },
     { title: "קריינות", videos: [
       { yt: "UqjmMiGP9Gw", title: "מיס צ'אנג: הטריילר", by: "קריינות" },
