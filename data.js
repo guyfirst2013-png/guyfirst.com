@@ -86,6 +86,9 @@ window.SITE = {
     ] }
   ],
 
+  // A door to /music, shown as the last tile of the group with this title.
+  portfolioLink: { group: "קליפים", text: "גם את הקליפים למוסיקה שלי עשיתי", href: "/music" },
+
   // /casting: the first video is the big one on top. An empty group stays hidden.
   casting: [
     { title: "אני בפרסומות", videos: [
