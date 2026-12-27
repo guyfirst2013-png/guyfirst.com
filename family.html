@@ -13,19 +13,34 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#0d0b14}
 body{margin:0;color:#fff;font:18px/1.4 system-ui,"Segoe UI",Roboto,Arial,sans-serif;text-align:center}
-main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:76vw 20px 24px;background:linear-gradient(to bottom,rgba(13,11,20,0) 62vw,rgba(13,11,20,.8) 98vw,#0d0b14 114vw),url(/family-m.jpg) top center/100% auto no-repeat}
-h1{margin:0 0 6px;width:100%;max-width:440px}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:62vw 20px 20px;background:linear-gradient(to bottom,rgba(13,11,20,0) 62vw,rgba(13,11,20,.8) 98vw,#0d0b14 114vw),url(/family-m.jpg) top center/100% auto no-repeat}
+h1{margin:0 0 6px;width:100%;max-width:min(280px,76vw)}
 h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.75))}
-h2{margin:0;font-size:30px;line-height:1.15;font-weight:900;color:#f5e38a;text-shadow:0 2px 0 #000,0 0 14px #000}
-p{margin:2px 0 18px;font-size:19px;text-shadow:0 1px 6px #000}
-nav{display:grid;gap:12px;width:100%;max-width:440px}
-a{display:block;padding:14px;border-radius:12px;text-decoration:none;font-weight:800;font-size:20px;color:#241500;background:linear-gradient(#ffe596,#e9b93f 48%,#c98a1e);box-shadow:inset 0 2px 0 rgba(255,250,215,.85),inset 0 -3px 0 rgba(110,55,0,.45),0 6px 18px rgba(0,0,0,.5)}
+.single{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px}
+.single span{font-size:21px;font-weight:800;text-shadow:0 2px 0 #000,0 0 12px #000}
+.single img{display:block;width:128px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+h2{margin:0;font-size:27px;line-height:1.15;font-weight:900;color:#f5e38a;text-shadow:0 2px 0 #000,0 0 14px #000}
+p{margin:0 0 14px;font-size:18px;text-shadow:0 1px 6px #000}
+nav{display:grid;gap:10px;width:100%;max-width:440px}
+a{display:block;padding:11px;border-radius:12px;text-decoration:none;font-weight:800;font-size:20px;color:#241500;background:linear-gradient(#ffe596,#e9b93f 48%,#c98a1e);box-shadow:inset 0 2px 0 rgba(255,250,215,.85),inset 0 -3px 0 rgba(110,55,0,.45),0 6px 18px rgba(0,0,0,.5)}
 a:hover{filter:brightness(1.1)}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-small{margin-top:16px;font:12px/1.5 Consolas,monospace;color:#cfc48e}
+small{text-wrap:balance;display:grid;width:100%;max-width:440px;margin-top:16px;font-size:14px;line-height:1.45;color:#e6dcab}
+small span{grid-area:1/1;visibility:hidden}
+main:has(#ai:checked) .yes,main:has(#ai:not(:checked)) .no{visibility:visible}
+main{position:relative}
+main .ai{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 18px;border-radius:22px;background:rgba(13,11,20,.62);font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ai input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.box{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:17px;font-weight:900;line-height:1;background:#4a4458;color:#fff}
+.box::before{content:"✕"}
+.ai input:checked+.box{background:#f0c64c;color:#241500}
+.ai input:checked+.box::before{content:"✓"}
+.ai:has(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
 @media (min-width:700px) and (orientation:landscape){
 main{padding:40vh 24px 28px;background:linear-gradient(to bottom,rgba(13,11,20,0) 38%,rgba(13,11,20,.72) 72%,rgba(13,11,20,.94)),url(/family-d.jpg) top center/cover no-repeat}
-h1{max-width:min(520px,62vh)}
+h1{max-width:min(440px,50vh)}
+.single span{font-size:26px}
+.single img{width:160px}
 nav{grid-template-columns:repeat(3,1fr);max-width:720px}
 }
 #bg{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:9/16;opacity:0;transition:opacity .5s;pointer-events:none}
@@ -33,12 +48,15 @@ nav{grid-template-columns:repeat(3,1fr);max-width:720px}
 main.v{position:relative;overflow:hidden;isolation:isolate}
 main.v>*{position:relative;z-index:2}
 main.v>#bg{position:absolute;z-index:0}
+main.v>.ai{position:absolute;z-index:3}
 main.v::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,20,0) 62vw,rgba(13,11,20,.72) 108vw,rgba(13,11,20,.86) 140vw,#0d0b14 176vw)}
 </style>
 </head>
 <body>
 <main>
+<label class="ai"><input type="checkbox" id="ai" checked><span class="box" aria-hidden="true"></span><span>אני אוהב AI</span></label>
 <h1><img src="/family-logo.webp" width="1100" height="410" alt="משפחת FAMILY"></h1>
+<div class="single"><span>הסינגל החדש</span><img src="/male-logo.webp" width="560" height="302" alt="מלא"></div>
 <h2>הצטרפו אלינו</h2>
 <p>והישארו קרובים לחיק המשפחה</p>
 <nav dir="ltr">
@@ -46,9 +64,18 @@ main.v::before{content:"";position:absolute;inset:0;z-index:1;background:linear-
 <a href="https://www.instagram.com/family_first_f1/">Instagram</a>
 <a href="https://www.facebook.com/guyfirstofficial">Facebook</a>
 </nav>
-<small>AI על מסך = יותר חשיפה</small>
+<small id="ai-text" aria-live="polite">
+<span class="yes">השתמשנו בקליפ ב AI משוכלל שבדק מה באמת חשוב למשתמש למיקסום חשיפה</span>
+<span class="no">איכסה AI! על קליפ זה ישב איכר פשוט חובב מלאכה שישב שעות בחום ובקור לקימפוז מטורף שטרם נראה בז'אנר</span>
+</small>
 </main>
 <script>
+// "I love AI" switch: remembered on the visitor's own device only.
+(function(){
+  var c=document.getElementById('ai');
+  try{var k=localStorage.getItem('family-ai');if(k!==null)c.checked=k==='1'}catch(e){}
+  c.addEventListener('change',function(){try{localStorage.setItem('family-ai',c.checked?'1':'0')}catch(e){}});
+})();
 // Phone only: play the loop over the still photo. If autoplay is blocked, the photo stays.
 (function(){
   if(!matchMedia('(orientation:portrait)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
