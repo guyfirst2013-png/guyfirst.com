@@ -22,15 +22,16 @@ h1{font-size:clamp(38px,5vw,64px)}
 .doors a:hover img,.doors a:focus-visible img{transform:scale(1.05)}
 .doors a:focus-visible{outline-offset:-6px}
 .doors b{font:700 clamp(36px,4.2vw,104px)/.82 Karantina,Impact,sans-serif}
-.doors b[dir]{text-align:right}
+.doors b,.doors i{text-align:right}
+.doors .i i{align-self:flex-end}
 .doors i{font-style:normal;font-size:clamp(17px,1.5vw,21px);line-height:1.35;margin-top:12px}
 .doors br{display:none}
 .m{--c:#b8380c}.v{--c:#1c34b8}.i{--c:#4d6b00}.c{--c:#a3124f}
-.m img{object-position:57% 50%}.v img{object-position:41% 50%}.c img{object-position:56% 50%}.i img{object-position:82% 50%}
-@media(max-aspect-ratio:3/2){.i img{object-position:75% 50%}.m img{object-position:63% 50%}}@media(min-aspect-ratio:21/10){.i img{object-position:89% 50%}}
+.m img{object-position:57% 50%}.v img{object-position:41% 50%}.c img{object-position:56% 50%}.i img{object-position:78% 50%}
+@media(max-aspect-ratio:3/2){.i img{object-position:71% 50%}.m img{object-position:63% 50%}}@media(min-aspect-ratio:21/10){.i img{object-position:89% 50%}}
 @media(max-width:760px),(orientation:portrait){
 /* phone: face on one side, words on the other. --x = where the face sits in the band, --f = where it is in the picture */
-.doors{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(165px,1fr))}
+.doors{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(165px,1fr)) minmax(240px,1.45fr)}
 .doors a{justify-content:center;background:var(--c);padding-block:12px}
 .doors b{font-size:clamp(48px,13.6vw,116px)}
 .doors i{margin-top:8px;max-width:54%}
@@ -40,10 +41,12 @@ h1{font-size:clamp(38px,5vw,64px)}
 .m{--x:27.5%;--f:47%;--h:142%;--y:-1%;--g:36%;--k:74%}
 .v{--x:24%;--f:37%;--h:230%;--y:-2%;--g:30%;--k:60%}
 .c{--x:22%;--f:62%;--h:175%;--y:-5%;--g:26%;--k:52%}
-.i{--x:80%;--f:67%;--h:240%;--y:0%}
-.doors .i img{-webkit-mask:none;mask:none}
-.doors .i::before{background:linear-gradient(270deg,transparent 28%,var(--c) 60%)}
-.doors .i i{max-width:60%}
+.i{--x:0%;--h:104%;--y:0%}
+/* International: mirrored so he faces the words. Face AND hands stay in frame, never crop the hands */
+.doors .i img,.doors .i:hover img,.doors .i:focus-visible img{transform:translateX(-12%) scaleX(-1);-webkit-mask:linear-gradient(270deg,#000 42%,transparent 58%);mask:linear-gradient(270deg,#000 42%,transparent 58%)}
+.doors .i::before{background:none}
+.doors .i b{font-size:clamp(42px,12.2vw,104px)}
+.doors .i i{max-width:55%}
 }
 @media(max-height:560px) and (orientation:landscape){.doors{min-height:300px}}
 </style>
