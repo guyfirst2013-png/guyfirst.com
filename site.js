@@ -23,7 +23,7 @@
   // v = one video from data.js
   function vid(v,x){
     var o={title:v.title,sub:v.by||(v.client?'לקוח: '+v.client:''),sub2:v.producer?'הפקה: '+v.producer:(v.did||[]).join(', ')},p=v.id&&'/work/'+v.id;
-    if(v.yt){o.src='https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0';o.img='https://i.ytimg.com/vi/'+v.yt+'/maxresdefault.jpg';o.img2='https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg'}
+    if(v.yt){o.src='https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0'+(v.start?'&start='+v.start:'');o.img='https://i.ytimg.com/vi/'+v.yt+'/maxresdefault.jpg';o.img2='https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg'}
     else if(v.vimeo)o.src='https://player.vimeo.com/video/'+v.vimeo+'?autoplay=1&dnt=1';
     else o.file=p+'.mp4';
     if(p){o.img=p+'.jpg';o.img2=null}
@@ -35,12 +35,12 @@
     l.forEach(function(v){g.append(vid(v))});
     if(!l.length)g.closest('section').hidden=true;
   });
-  function groups(w,list,cls){(list||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),g=el('div',cls);s.append(el('h2','',p.title),g);p.videos.forEach(function(v){g.append(vid(v))});w.append(s)})}
-  var w=$('#work');if(w)groups(w,S.portfolio,'grid four');
+  function groups(w,list,cls){(list||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),n=p.videos.length,g=el('div',cls?cls(n):n>2?'grid':'grid big');s.append(el('h2','',p.title),g);p.videos.forEach(function(v){g.append(vid(v))});w.append(s)})}
+  var w=$('#work');if(w)groups(w,S.portfolio,function(n){return n===3?'grid':'grid four'});
   w=$('#cast');if(w){
     var big=S.casting[0].videos[0];
     if(big)$('#cast-top').append(vid(big,{eager:1}));
-    groups(w,S.casting.map(function(p,i){return {title:p.title,videos:i?p.videos:p.videos.slice(1)}}),'grid big');
+    groups(w,S.casting.map(function(p,i){return {title:p.title,videos:i?p.videos:p.videos.slice(1)}}),'');
   }
   // one video at a time
   document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);

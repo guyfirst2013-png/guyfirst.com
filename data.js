@@ -39,6 +39,11 @@ window.SITE = {
       { id: "8d519548", title: "דיסקונט: מצטייני מנכ\"ל", did: ["אונליין", "אפקטים", "מושן"] },
       { id: "6929b02b", title: "תנובה: רקע לרקדנים", did: ["אונליין", "אפקטים", "מושן"] }
     ] },
+    { title: "עורך / אפטריסט / צלם ב-", videos: [
+      { yt: "x_Cdapdguxo", title: "לילה טוב עם אסף הראל" },
+      { yt: "7kNRyl-mgSI", title: "נדחפים" },
+      { id: "dc075efe", yt: "y8J1Opn5QX8", title: "טלוויזיה מהעתיד: חבל על הזמן", did: ["אפקטים", "מושן"] }
+    ] },
     { title: "קליפים", videos: [
       { id: "34a0d0a1", yt: "Ve0-QfbVcAQ", title: "דודו פארוק: סטפן לגר", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
       { id: "6740188e", yt: "S3pUlUpTOFE", title: "אמגושא: סגולה לפרנסה", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
@@ -61,7 +66,6 @@ window.SITE = {
       { id: "5fb47a24", title: "Skunk", did: ["אונליין", "אפקטים", "קומפוזיטינג", "קולור"] },
       { id: "ca6e0eaa", title: "שעשועונים", did: ["מושן"] },
       { id: "e53d04b2", title: "מחשבים עם כפרי", did: ["קומפוזיטינג", "מושן"] },
-      { id: "dc075efe", title: "חבל\"ז", did: ["אפקטים", "מושן"] },
       { id: "074efdbb", title: "זיזי", did: ["מושן"] }
     ] },
     { title: "פוליטיקה", videos: [
@@ -85,11 +89,20 @@ window.SITE = {
   // /casting: the first video is the big one on top. An empty group stays hidden.
   casting: [
     { title: "אני בפרסומות", videos: [
+      { id: "amdocs-esim", title: "Amdocs eSIM" },
       { id: "talpiyot", vimeo: "1113960857", title: "תלפיות: מרוץ החיים" },
-      { id: "riverside", title: "Riverside: Magic Clips" },
-      { id: "amdocs-esim", title: "Amdocs eSIM" }
+      { id: "riverside", title: "Riverside: Magic Clips" }
     ] },
-    { title: "קריינות", videos: [] }
+    { title: "אני בקליפים", videos: [
+      { yt: "mU5V0dRhI9U", title: "נורוז ובוי אצ'י: מזתומרת" }
+    ] },
+    { title: "קריינות", videos: [
+      { yt: "UqjmMiGP9Gw", title: "מיס צ'אנג: הטריילר", by: "קריינות" },
+      { id: "9a355f70", title: "Drinkill", by: "מדבב הכל" },
+      { yt: "IYj4jbkSVDM", title: "טלוויזיה מהעתיד: כוח חרדון", by: "קריינות הפתיח" },
+      { id: "53ae4c59", title: "פעם שלישית ודי", by: "קריינות" },
+      { yt: "fRqnWoaWhlw", start: 236, title: "גאוני הפרסום", by: "קריינות, מתחיל ישר מהקטע שלי" }
+    ] }
   ],
 
   // The whole music channel; the newest upload always plays first.
