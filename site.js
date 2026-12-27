@@ -40,7 +40,7 @@
   document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
   var m=$('#latest');if(m)m.append(card({title:'הכי חדש בערוץ',eager:1,img:'/family-d.jpg',src:'https://www.youtube-nocookie.com/embed/videoseries?list='+S.musicUploads+'&autoplay=1&rel=0'}));
   m=$('#bgt');if(m)m.append(vid(S.bgt,{eager:1}));
-  m=$('#reel');if(m){if(S.showreel&&S.showreel.vimeo)m.append(card({title:S.showreel.title,bare:1,eager:1,img:'/img/reel-wide.jpg',src:'https://player.vimeo.com/video/'+S.showreel.vimeo+'?autoplay=1&dnt=1'}));else m.hidden=true;if(!m.hidden){var w=el('p'),k=el('a','','לצפייה ב-Vimeo');k.href='https://vimeo.com/'+S.showreel.vimeo;w.style.cssText='margin:10px 0 0;font-size:16px';w.append(k);m.append(w)}}
+  m=$('#reel');if(m){if(S.showreel&&S.showreel.vimeo)m.append(card({title:S.showreel.title,bare:1,eager:1,img:'/img/showreel.jpg',src:'https://player.vimeo.com/video/'+S.showreel.vimeo+'?autoplay=1&dnt=1'}));else m.hidden=true;if(!m.hidden){var w=el('p'),k=el('a','','לצפייה ב-Vimeo');k.href='https://vimeo.com/'+S.showreel.vimeo;w.style.cssText='margin:10px 0 0;font-size:16px';w.append(k);m.append(w)}}
   function line(p,t,href){var e=el('p'),a=el('a','',t);a.dir='ltr';a.href=href;e.append(a);p.append(e)}
   function tel(n){return 'tel:'+n.replace(/[^\d+]/g,'')}
   document.querySelectorAll('[data-me]').forEach(function(c){if(S.phone)line(c,S.phone,tel(S.phone));line(c,S.email,'mailto:'+S.email)});
