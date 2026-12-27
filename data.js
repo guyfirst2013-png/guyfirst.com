@@ -113,25 +113,25 @@ window.SITE = {
   // The whole music channel; the newest upload always plays first.
   musicUploads: "UU20hR5EbWFgVXK_W4KXGXIQ",
 
-  // YouTube videos, in page order. by = small line, producer = "הפקה: ..."
+  // YouTube videos, in page order. by = small line, producer = "הפקה: ...", role = other word instead of הפקה
   music: [
     { yt: "8m-1RvqP4fo", title: "אכלתי ז", by: "משפחת פמילי", producer: "Benno" },
     { yt: "Gi18iBlQDEw", title: "הבית שלי חכם", by: "גיא פירסט", producer: "ישי סוויסה" },
     { yt: "qEs1Vw9UFE8", title: "על מי אתה צופר", by: "גיא פירסט", producer: "Benno" },
-    { yt: "P0zx5yMjlPQ", title: "איזה זין", by: "גיא פירסט", producer: "אור אורקו כהן" },
+    { yt: "P0zx5yMjlPQ", title: "איזה זין", by: "גיא פירסט", producer: "אור אורקו כהן", role: "ניהול מוסיקלי" },
     { yt: "H-I1ahNCUD0", title: "אל תתבאס מהבאסה", by: "גיא פירסט", producer: "ישי סוויסה" },
     { yt: "HbQoiOW78sU", title: "חצוצרות ואגינה", by: "גיא פירסט", producer: "Benno" },
     { yt: "XjUOfzEzk-A", title: "מכות בבצפר", by: "דני וגיא, עם דניאל מורס", producer: "Benno" },
     { yt: "ol77bei0JLs", title: "זה בסדר", by: "גיא פירסט", producer: "עומרי בר" },
-    { yt: "_im_IsULVQA", title: "קקי קסם", by: "גיא פירסט, עם שאול לוריא", producer: "אור אורקו כהן" },
+    { yt: "_im_IsULVQA", title: "קקי קסם", by: "גיא פירסט, עם שאול לוריא", producer: "אור אורקו כהן", role: "ניהול מוסיקלי" },
     { yt: "viC14vRSksw", title: "זרע", by: "גיא פירסט", producer: "ישי סוויסה" },
-    { yt: "lboqdJcrWq0", title: "אגודל בתוך התחת", by: "גיא פירסט", producer: "אור אורקו כהן" },
+    { yt: "lboqdJcrWq0", title: "אגודל בתוך התחת", by: "גיא פירסט", producer: "אור אורקו כהן", role: "ניהול מוסיקלי" },
     { yt: "TqM41i-KQN0", title: "מתכון לכאב לב", by: "גיא פירסט", producer: "עמיר רפאל" },
     { yt: "2mis64HbzkE", title: "חצילים הפריקוול", by: "גיא פירסט" },
     { yt: "FP-InLL9yRo", title: "חצילים", by: "גיא פירסט" },
     { yt: "UE6YWrFiiEw", title: "נמאס לי מהחיים", by: "גיא פירסט", producer: "עומרי בר" },
-    { yt: "KAkkckMX_Yk", title: "פסוריאזיס", by: "גיא פירסט", producer: "אור אורקו כהן" },
-    { yt: "NYxWzoZ5040", title: "מחרוזת רבין", by: "גיא פירסט", producer: "אור אורקו כהן" }
+    { yt: "KAkkckMX_Yk", title: "פסוריאזיס", by: "גיא פירסט", producer: "אור אורקו כהן", role: "ניהול מוסיקלי" },
+    { yt: "NYxWzoZ5040", title: "מחרוזת רבין", by: "גיא פירסט", producer: "אור אורקו כהן", role: "ניהול מוסיקלי" }
   ],
   tv: [
     { yt: "zOAsFIjPIKA", title: "Das Supertalent, Germany", by: "Golden Buzzer, 2020. 820K+ views" },
