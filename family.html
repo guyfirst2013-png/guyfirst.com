@@ -28,6 +28,12 @@ main{padding:40vh 24px 28px;background:linear-gradient(to bottom,rgba(13,11,20,0
 h1{max-width:min(520px,62vh)}
 nav{grid-template-columns:repeat(3,1fr);max-width:720px}
 }
+#bg{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:9/16;opacity:0;transition:opacity .5s;pointer-events:none}
+#bg.on{opacity:1}
+main.v{position:relative;overflow:hidden;isolation:isolate}
+main.v>*{position:relative;z-index:2}
+main.v>#bg{position:absolute;z-index:0}
+main.v::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(13,11,20,0) 62vw,rgba(13,11,20,.72) 108vw,rgba(13,11,20,.86) 140vw,#0d0b14 176vw)}
 </style>
 </head>
 <body>
@@ -42,5 +48,18 @@ nav{grid-template-columns:repeat(3,1fr);max-width:720px}
 </nav>
 <small>AI על מסך = יותר חשיפה</small>
 </main>
+<script>
+// Phone only: play the loop over the still photo. If autoplay is blocked, the photo stays.
+(function(){
+  if(!matchMedia('(orientation:portrait)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+  var m=document.querySelector('main'),v=document.createElement('video');
+  v.id='bg';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+  v.addEventListener('playing',function(){m.classList.add('v');v.classList.add('on')});
+  v.src='/family-loop.mp4';m.insertBefore(v,m.firstChild);
+  var p=v.play();if(p)p.catch(function(){});
+  matchMedia('(orientation:portrait)').addEventListener('change',function(e){v.style.display=e.matches?'':'none';m.classList.toggle('v',e.matches&&!v.paused)});
+})();
+</script>
 </body>
 </html>
