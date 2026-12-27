@@ -101,7 +101,7 @@ window.SITE = {
       { id: "9a355f70", title: "Drinkill", by: "מדבב הכל" },
       { yt: "IYj4jbkSVDM", title: "טלוויזיה מהעתיד: כוח חרדון", by: "קריינות הפתיח" },
       { id: "53ae4c59", title: "פעם שלישית ודי", by: "קריינות" },
-      { yt: "fRqnWoaWhlw", start: 236, title: "גאוני הפרסום", by: "קריינות, מתחיל ישר מהקטע שלי" }
+      { yt: "fRqnWoaWhlw", start: 236, title: "גאוני הפרסום", by: "קריינות" }
     ] }
   ],
 
