@@ -40,8 +40,10 @@ h1{font-size:clamp(38px,5vw,64px)}
 .doors a::before{background:linear-gradient(90deg,transparent var(--g),var(--c) var(--k))}
 .m{--x:27.5%;--f:47%;--h:142%;--y:-1%;--g:36%;--k:74%}
 .v{--x:24%;--f:37%;--h:230%;--y:-2%;--g:30%;--k:60%}
-.c{--x:22%;--f:62%;--h:175%;--y:-5%;--g:26%;--k:52%}
+.c{--x:20%;--f:38%;--h:175%;--y:-5%;--g:26%;--k:52%}
 .i{--x:0%;--h:104%;--y:0%}
+/* Cast in Things: mirrored too */
+.doors .c img,.doors .c:hover img,.doors .c:focus-visible img{transform:translateX(-38%) scaleX(-1);-webkit-mask:linear-gradient(270deg,#000 65%,transparent);mask:linear-gradient(270deg,#000 65%,transparent)}
 /* International: mirrored so he faces the words. Face AND hands stay in frame, never crop the hands */
 .doors .i img,.doors .i:hover img,.doors .i:focus-visible img{transform:translateX(-12%) scaleX(-1);-webkit-mask:linear-gradient(270deg,#000 42%,transparent 58%);mask:linear-gradient(270deg,#000 42%,transparent 58%)}
 .doors .i::before{background:none}
