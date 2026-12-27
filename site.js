@@ -35,7 +35,13 @@
     l.forEach(function(v){g.append(vid(v))});
     if(!l.length)g.closest('section').hidden=true;
   });
-  var w=$('#work');if(w)(S.portfolio||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),g=el('div','grid four');s.append(el('h2','',p.title),g);p.videos.forEach(function(v){g.append(vid(v))});w.append(s)});
+  function groups(w,list,cls){(list||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),g=el('div',cls);s.append(el('h2','',p.title),g);p.videos.forEach(function(v){g.append(vid(v))});w.append(s)})}
+  var w=$('#work');if(w)groups(w,S.portfolio,'grid four');
+  w=$('#cast');if(w){
+    var big=S.casting[0].videos[0];
+    if(big)$('#cast-top').append(vid(big,{eager:1}));
+    groups(w,S.casting.map(function(p,i){return {title:p.title,videos:i?p.videos:p.videos.slice(1)}}),'grid big');
+  }
   // one video at a time
   document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
   var m=$('#latest');if(m)m.append(card({title:'הכי חדש בערוץ',eager:1,img:'/family-d.jpg',src:'https://www.youtube-nocookie.com/embed/videoseries?list='+S.musicUploads+'&autoplay=1&rel=0'}));

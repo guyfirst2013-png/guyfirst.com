@@ -82,6 +82,16 @@ window.SITE = {
     ] }
   ],
 
+  // /casting: the first video is the big one on top. An empty group stays hidden.
+  casting: [
+    { title: "אני בפרסומות", videos: [
+      { id: "talpiyot", vimeo: "1113960857", title: "תלפיות: מרוץ החיים" },
+      { id: "riverside", title: "Riverside: Magic Clips" },
+      { id: "amdocs-esim", title: "Amdocs eSIM" }
+    ] },
+    { title: "קריינות", videos: [] }
+  ],
+
   // The whole music channel; the newest upload always plays first.
   musicUploads: "UU20hR5EbWFgVXK_W4KXGXIQ",
 
