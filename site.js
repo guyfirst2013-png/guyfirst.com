@@ -2,6 +2,7 @@
 (function(){
   var S=window.SITE,$=function(s){return document.querySelector(s)};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  function dir(t){return /[֐-׿]/.test(t)?'rtl':'ltr'}
   function frame(src,title){var f=el('iframe');f.src=src;f.title=title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';return f}
   function card(o){
     var f=el('figure','vid'),b=el('button','play'),i=el('img');
@@ -16,21 +17,32 @@
       b.replaceWith(p);p.focus();
     };
     b.append(i);f.append(b);
-    if(!o.bare){var c=el('figcaption','',o.title);c.dir='auto';if(o.sub){var s=el('small','',o.sub);s.dir='auto';c.append(s)}f.append(c)}
+    if(!o.bare){var c=el('figcaption','',o.title);c.dir=dir(o.title);[o.sub,o.sub2].forEach(function(t){if(t){var s=el('small','',t);s.dir=dir(t);c.append(s)}});f.append(c)}
     return f;
   }
-  function yt(v,x){var o={title:v[1],sub:v[2],src:'https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0',img:'https://i.ytimg.com/vi/'+v[0]+'/maxresdefault.jpg',img2:'https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg'};for(var k in x)o[k]=x[k];return card(o)}
+  // v = one video from data.js
+  function vid(v,x){
+    var o={title:v.title,sub:v.by,sub2:v.producer?'הפקה: '+v.producer:v.client?'לקוח: '+v.client:''},p=v.id&&'/work/'+v.id;
+    if(v.yt){o.src='https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0';o.img='https://i.ytimg.com/vi/'+v.yt+'/maxresdefault.jpg';o.img2='https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg'}
+    else if(v.vimeo)o.src='https://player.vimeo.com/video/'+v.vimeo+'?autoplay=1&dnt=1';
+    else o.file=p+'.mp4';
+    if(p){o.img=p+'.jpg';o.img2=null}
+    for(var k in x)o[k]=x[k];
+    return card(o);
+  }
   document.querySelectorAll('[data-list]').forEach(function(g){
-    var k=g.dataset.list,only=g.dataset.only&&g.dataset.only.split(' '),l=S[k]||[];
-    if(only)l=only.map(function(id){return l.find(function(v){return v[0]===id})}).filter(Boolean);
-    l.forEach(function(v){g.append(Array.isArray(v)?yt(v):card({title:v.title,sub:v.sub,file:v.file,img:v.poster}))});
+    var k=g.dataset.list,l=S[k]||[];
+    l.forEach(function(v){g.append(vid(v))});
     if(!l.length)g.closest('section').hidden=true;
   });
+  var w=$('#work');if(w)(S.portfolio||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),g=el('div','grid four');s.append(el('h2','',p.title),g);p.videos.forEach(function(v){g.append(vid(v))});w.append(s)});
+  // one video at a time
+  document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
   var m=$('#latest');if(m)m.append(card({title:'הכי חדש בערוץ',eager:1,img:'/family-d.jpg',src:'https://www.youtube-nocookie.com/embed/videoseries?list='+S.musicUploads+'&autoplay=1&rel=0'}));
-  m=$('#bgt');if(m)m.append(yt(S.bgt,{eager:1}));
+  m=$('#bgt');if(m)m.append(vid(S.bgt,{eager:1}));
   m=$('#reel');if(m){if(S.showreel&&S.showreel.vimeo)m.append(card({title:S.showreel.title,bare:1,eager:1,img:'/img/reel-wide.jpg',src:'https://player.vimeo.com/video/'+S.showreel.vimeo+'?autoplay=1&dnt=1'}));else m.hidden=true;if(!m.hidden){var w=el('p'),k=el('a','','לצפייה ב-Vimeo');k.href='https://vimeo.com/'+S.showreel.vimeo;w.style.cssText='margin:10px 0 0;font-size:16px';w.append(k);m.append(w)}}
   function line(p,t,href){var e=el('p'),a=el('a','',t);a.dir='ltr';a.href=href;e.append(a);p.append(e)}
   function tel(n){return 'tel:'+n.replace(/[^\d+]/g,'')}
   document.querySelectorAll('[data-me]').forEach(function(c){if(S.phone)line(c,S.phone,tel(S.phone));line(c,S.email,'mailto:'+S.email)});
-  m=$('#agent');if(m){var a=S.agent||{};if(a.name||a.phone||a.email){[a.name,a.company].forEach(function(t){if(t)m.append(el('p','',t))});if(a.phone)line(m,a.phone,tel(a.phone));if(a.email)line(m,a.email,'mailto:'+a.email)}else m.hidden=true}
+  m=$('#agent');if(m){var a=S.agent||{};if(a.site||a.phone||a.email){[a.name,a.company].forEach(function(t){if(t){var p=el('p');p.append(el('bdi','',t));m.append(p)}});if(a.site)line(m,a.site.replace(/^https?:\/\/(www\.)?|\/$/g,''),a.site);if(a.phone)line(m,a.phone,tel(a.phone));if(a.email)line(m,a.email,'mailto:'+a.email)}else m.hidden=true}
 })();

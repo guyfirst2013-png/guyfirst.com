@@ -2,50 +2,51 @@
 // Leave a value empty ("" or null) and its block disappears from the page.
 window.SITE = {
   email: "guyfirst2013@gmail.com",
-  phone: "",
-  agent: { name: "", company: "", phone: "", email: "" },
+  phone: "",   // email + phone: music and international pages
+  // Shown on /video instead of my own email and phone
+  agent: { name: "Dana Dayan", company: "Post Production Talent Agency", site: "https://www.danadayan.com/", phone: "+972-52-279-8882", email: "danadayan@gmail.com" },
   showreel: { vimeo: "1148867726", title: "Guy First Showreel 2025" },
 
-  // Portfolio picks (own files): { title, file: "/work/x.mp4", poster: "/work/x.jpg" }
+  // Portfolio on /video. id = file name in /work (.mp4 + .jpg). With yt or vimeo, that plays instead of the file.
   portfolio: [],
 
   // The whole music channel; the newest upload always plays first.
   musicUploads: "UU20hR5EbWFgVXK_W4KXGXIQ",
 
-  // YouTube videos: [id, title, small line]
+  // YouTube videos, in page order. by = small line, producer = "הפקה: ..."
   music: [
-    ["8m-1RvqP4fo", "אכלתי ז", "משפחת פמילי"],
-    ["Gi18iBlQDEw", "הבית שלי חכם", "גיא פירסט"],
-    ["qEs1Vw9UFE8", "על מי אתה צופר", "גיא פירסט"],
-    ["P0zx5yMjlPQ", "איזה זין", "גיא פירסט"],
-    ["H-I1ahNCUD0", "אל תתבאס מהבאסה", "גיא פירסט"],
-    ["HbQoiOW78sU", "חצוצרות ואגינה", "גיא פירסט"],
-    ["XjUOfzEzk-A", "מכות בבצפר", "דני וגיא, עם דניאל מורס"],
-    ["ol77bei0JLs", "זה בסדר", "גיא פירסט"],
-    ["_im_IsULVQA", "קקי קסם", "גיא פירסט, עם שאול לוריא"],
-    ["viC14vRSksw", "זרע", "גיא פירסט"],
-    ["lboqdJcrWq0", "אגודל בתוך התחת", "גיא פירסט"],
-    ["TqM41i-KQN0", "מתכון לכאב לב", "גיא פירסט"],
-    ["2mis64HbzkE", "חצילים הפריקוול", "גיא פירסט"],
-    ["FP-InLL9yRo", "חצילים", "גיא פירסט"],
-    ["UE6YWrFiiEw", "נמאס לי מהחיים", "גיא פירסט"],
-    ["KAkkckMX_Yk", "פסוריאזיס", "גיא פירסט"],
-    ["NYxWzoZ5040", "מחרוזת רבין", "גיא פירסט"]
+    { yt: "8m-1RvqP4fo", title: "אכלתי ז", by: "משפחת פמילי", producer: "Benno" },
+    { yt: "Gi18iBlQDEw", title: "הבית שלי חכם", by: "גיא פירסט", producer: "ישי סוויסה" },
+    { yt: "qEs1Vw9UFE8", title: "על מי אתה צופר", by: "גיא פירסט" },
+    { yt: "P0zx5yMjlPQ", title: "איזה זין", by: "גיא פירסט" },
+    { yt: "H-I1ahNCUD0", title: "אל תתבאס מהבאסה", by: "גיא פירסט" },
+    { yt: "HbQoiOW78sU", title: "חצוצרות ואגינה", by: "גיא פירסט" },
+    { yt: "XjUOfzEzk-A", title: "מכות בבצפר", by: "דני וגיא, עם דניאל מורס" },
+    { yt: "ol77bei0JLs", title: "זה בסדר", by: "גיא פירסט" },
+    { yt: "_im_IsULVQA", title: "קקי קסם", by: "גיא פירסט, עם שאול לוריא" },
+    { yt: "viC14vRSksw", title: "זרע", by: "גיא פירסט" },
+    { yt: "lboqdJcrWq0", title: "אגודל בתוך התחת", by: "גיא פירסט" },
+    { yt: "TqM41i-KQN0", title: "מתכון לכאב לב", by: "גיא פירסט" },
+    { yt: "2mis64HbzkE", title: "חצילים הפריקוול", by: "גיא פירסט" },
+    { yt: "FP-InLL9yRo", title: "חצילים", by: "גיא פירסט" },
+    { yt: "UE6YWrFiiEw", title: "נמאס לי מהחיים", by: "גיא פירסט" },
+    { yt: "KAkkckMX_Yk", title: "פסוריאזיס", by: "גיא פירסט" },
+    { yt: "NYxWzoZ5040", title: "מחרוזת רבין", by: "גיא פירסט" }
   ],
   tv: [
-    ["zOAsFIjPIKA", "Das Supertalent, Germany", "Golden Buzzer, 2020. 820K+ views"],
-    ["30c1WwMlr_k", "Bulgaria's Got Talent", "Audition, 2021. 75K+ views"]
+    { yt: "zOAsFIjPIKA", title: "Das Supertalent, Germany", by: "Golden Buzzer, 2020. 820K+ views" },
+    { yt: "30c1WwMlr_k", title: "Bulgaria's Got Talent", by: "Audition, 2021. 75K+ views" }
   ],
-  bgt: ["R3GAKlmvgko", "Britain's Got Talent", "Audition, 2019. 2.3M+ views"],
+  bgt: { yt: "R3GAKlmvgko", title: "Britain's Got Talent", by: "Audition, 2019. 2.3M+ views" },
   fart: [
-    ["8U1QIH53tbc", "Ghostbusters", "505K+ views"],
-    ["JUsinr3PhYQ", "Farts for Behemoth", "Performed to the band's faces. 358K+ views"],
-    ["snoe0OHKTfQ", "Never Gonna Give You Up", "322K+ views"],
-    ["NF4BfDzkyi8", "Toto: Africa", "251K+ views"],
-    ["NSaNvLbUQa4", "Pokémon theme", "116K+ views"],
-    ["mYWKZtJyuxM", "System of a Down: Chop Suey", "87K+ views"],
-    ["tozxHeylplE", "Anal of Death (Slayer parody)", "82K+ views"],
-    ["57zTM4meXzo", "Aladdin: A Whole New World", "53K+ views"],
-    ["qwRneAxSwOk", "Flying Farts", "53K+ views"]
+    { yt: "8U1QIH53tbc", title: "Ghostbusters", by: "505K+ views" },
+    { yt: "JUsinr3PhYQ", title: "Farts for Behemoth", by: "Performed to the band's faces. 358K+ views" },
+    { yt: "snoe0OHKTfQ", title: "Never Gonna Give You Up", by: "322K+ views" },
+    { yt: "NF4BfDzkyi8", title: "Toto: Africa", by: "251K+ views" },
+    { yt: "NSaNvLbUQa4", title: "Pokémon theme", by: "116K+ views" },
+    { yt: "mYWKZtJyuxM", title: "System of a Down: Chop Suey", by: "87K+ views" },
+    { yt: "tozxHeylplE", title: "Anal of Death (Slayer parody)", by: "82K+ views" },
+    { yt: "57zTM4meXzo", title: "Aladdin: A Whole New World", by: "53K+ views" },
+    { yt: "qwRneAxSwOk", title: "Flying Farts", by: "53K+ views" }
   ]
 };
