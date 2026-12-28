@@ -45,9 +45,7 @@
     }
   }
   w=$('#cast');if(w){
-    var big=S.casting[0].videos[0];
-    if(big)$('#cast-top').append(vid(big,{eager:1}));
-    groups(w,S.casting.map(function(p,i){return {title:p.title,videos:i?p.videos:p.videos.slice(1)}}),'');
+    groups(w,S.casting,'');
   }
   // one video at a time
   document.addEventListener('play',function(e){document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
