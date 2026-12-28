@@ -35,12 +35,12 @@
     l.forEach(function(v){g.append(vid(v))});
     if(!l.length)g.closest('section').hidden=true;
   });
-  // several ads of one campaign ("Name: ad") = one tile, with a button per ad; the next one follows by itself
-  function campaign(name,vs){
+  // several ads of one campaign, or clips of one artist ("Name: title") = one tile with a button for each; after a file (not YouTube) the next one plays by itself
+  function campaign(name,vs,word){
     var w=el('div','camp'),box=el('div'),nav=el('div','pick'),bs;
     function show(i,play){
       var c=vid(vs[i],{title:name}),b=c.querySelector('.play');
-      if(!play)b.append(el('span','count',vs.length+' פרסומות'));
+      if(!play)b.append(el('span','count',vs.length+' '+word));
       b.addEventListener('click',function(){mark(i)});
       box.replaceChildren(c);if(play)b.click();
     }
@@ -56,7 +56,7 @@
       v.short=m[2];if(by[k])by[k].push(v);else out.push(by[k]=[v]),by[k].name=k});
     return out;
   }
-  function groups(w,list,cls){(list||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),bun=p.campaigns&&bundle(p.videos),n=(bun||p.videos).length,g=el('div',cls?cls(n):n>2?'grid':'grid big');if(p.title)s.append(el('h2','',p.title));s.append(g);if(bun)bun.forEach(function(c){g.append(c.length>1?campaign(c.name,c):vid(c[0]))});else p.videos.forEach(function(v){g.append(vid(v))});w.append(s)})}
+  function groups(w,list,cls){(list||[]).forEach(function(p){if(!p.videos.length)return;var s=el('section'),bun=p.campaigns&&bundle(p.videos),n=(bun||p.videos).length,g=el('div',cls?cls(n):n>2?'grid':'grid big');if(p.title)s.append(el('h2','',p.title));s.append(g);if(bun)bun.forEach(function(c){g.append(c.length>1?campaign(c.name,c,p.campaigns):vid(c[0]))});else p.videos.forEach(function(v){g.append(vid(v))});w.append(s)})}
   var w=$('#work');if(w){
     groups(w,S.portfolio,function(n){return n===3?'grid':'grid four'});
     var pl=S.portfolioLink;if(pl){

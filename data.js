@@ -9,7 +9,7 @@ window.SITE = {
 
   // Portfolio on /video. id = file name in /work (.mp4 + .jpg). With yt or vimeo, that plays instead of the file.
   portfolio: [
-    { title: "פרסומות", campaigns: true, videos: [
+    { title: "פרסומות", campaigns: "פרסומות", videos: [
       { id: "1e42ba80", title: "Yad2: רכב", did: ["אופליין", "אונליין", "קולור"] },
       { id: "8c62c28c", title: "מקדונלד'ס", did: ["אונליין", "קומפוזיטינג"] },
       { id: "2b3704d3", title: "ג'ו דלק: ג'יפ", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
@@ -44,7 +44,7 @@ window.SITE = {
       { yt: "7kNRyl-mgSI", title: "נדחפים" },
       { yt: "hBZIMy480hA", pic: 1, title: "טלוויזיה מהעתיד" }
     ] },
-    { title: "קליפים", videos: [
+    { title: "קליפים", campaigns: "קליפים", videos: [
       { id: "34a0d0a1", yt: "Ve0-QfbVcAQ", title: "דודו פארוק: סטפן לגר", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
       { id: "6740188e", yt: "S3pUlUpTOFE", title: "אמגושא: סגולה לפרנסה", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
       { id: "2b521306", yt: "A0ToDbAzRnw", title: "אמגושא: הבל הבלים", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
