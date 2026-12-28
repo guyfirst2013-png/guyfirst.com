@@ -42,7 +42,7 @@ window.SITE = {
     { title: "עורך / אפטריסט / צלם ב-", videos: [
       { yt: "x_Cdapdguxo", title: "לילה טוב עם אסף הראל" },
       { yt: "7kNRyl-mgSI", title: "נדחפים" },
-      { id: "dc075efe", yt: "y8J1Opn5QX8", title: "טלוויזיה מהעתיד: חבל על הזמן", did: ["אפקטים", "מושן"] }
+      { yt: "hBZIMy480hA", pic: 1, title: "טלוויזיה מהעתיד", did: ["אפקטים", "מושן"] }
     ] },
     { title: "קליפים", videos: [
       { id: "34a0d0a1", yt: "Ve0-QfbVcAQ", title: "דודו פארוק: סטפן לגר", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },

@@ -23,7 +23,7 @@
   // v = one video from data.js
   function vid(v,x){
     var o={title:v.title,sub:v.by||(v.client?'לקוח: '+v.client:''),sub2:v.producer?(v.role||'הפקה')+': '+v.producer:(v.did||[]).join(', ')},p=v.id&&'/work/'+v.id;
-    if(v.yt){o.src='https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0'+(v.start?'&start='+v.start:'');o.img='https://i.ytimg.com/vi/'+v.yt+'/maxresdefault.jpg';o.img2='https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg'}
+    if(v.yt){o.src='https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0'+(v.start?'&start='+v.start:'');o.img='https://i.ytimg.com/vi/'+v.yt+'/maxres'+(v.pic||'default')+'.jpg';o.img2='https://i.ytimg.com/vi/'+v.yt+'/hq'+(v.pic||'default')+'.jpg'}
     else if(v.vimeo)o.src='https://player.vimeo.com/video/'+v.vimeo+'?autoplay=1&dnt=1';
     else o.file=p+'.mp4';
     if(p){o.img=p+'.jpg';o.img2=null}
