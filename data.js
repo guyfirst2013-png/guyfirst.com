@@ -89,9 +89,9 @@ window.SITE = {
   // A door to /music, shown as the last tile of the group with this title.
   portfolioLink: { group: "קליפים", text: "גם את הקליפים למוסיקה שלי עשיתי", href: "/music" },
 
-  // /casting: groups in order, title first. An empty group stays hidden.
+  // /casting: groups in order; the first has no heading (the page title covers it). An empty group stays hidden.
   casting: [
-    { title: "אני בפרסומות", videos: [
+    { title: "", videos: [
       { id: "amdocs-esim", title: "Amdocs eSIM" },
       { id: "talpiyot", vimeo: "1113960857", title: "תלפיות: מרוץ החיים" },
       { id: "riverside", title: "Riverside: Magic Clips" }
