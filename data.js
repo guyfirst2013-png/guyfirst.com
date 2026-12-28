@@ -9,7 +9,7 @@ window.SITE = {
 
   // Portfolio on /video. id = file name in /work (.mp4 + .jpg). With yt or vimeo, that plays instead of the file.
   portfolio: [
-    { title: "פרסומות", videos: [
+    { title: "פרסומות", campaigns: true, videos: [
       { id: "1e42ba80", title: "Yad2: רכב", did: ["אופליין", "אונליין", "קולור"] },
       { id: "8c62c28c", title: "מקדונלד'ס", did: ["אונליין", "קומפוזיטינג"] },
       { id: "2b3704d3", title: "ג'ו דלק: ג'יפ", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
@@ -17,7 +17,7 @@ window.SITE = {
       { id: "b74fa959", title: "ג'ו דלק: קפה", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
       { id: "c1f69459", title: "השחר העולה", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
       { id: "eda3ace6", title: "AM:PM: כלבים", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
-      { id: "54b99875", title: "AM:PM City Market", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
+      { id: "54b99875", title: "AM:PM: City Market", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן"] },
       { id: "83de2d06", title: "Similarweb: The Recruiter", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
       { id: "d20b402a", title: "Similarweb: Basketball", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
       { id: "fa9620eb", title: "Similarweb: Boxing", did: ["אונליין", "אפקטים", "קומפוזיטינג", "מושן", "קולור"] },
