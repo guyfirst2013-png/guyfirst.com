@@ -40,7 +40,7 @@ window.SITE = {
       { id: "6929b02b", title: "תנובה: רקע לרקדנים", did: ["אונליין", "אפקטים", "מושן"] }
     ] },
     { title: "עורך / אפטריסט / צלם ב-", videos: [
-      { yt: "x_Cdapdguxo", title: "לילה טוב עם אסף הראל" },
+      { yt: "VeDYyh1FiXw", pic: 3, title: "לילה טוב עם אסף הראל" },
       { yt: "7kNRyl-mgSI", title: "נדחפים" },
       { yt: "hBZIMy480hA", pic: 1, title: "טלוויזיה מהעתיד", did: ["אפקטים", "מושן"] }
     ] },
